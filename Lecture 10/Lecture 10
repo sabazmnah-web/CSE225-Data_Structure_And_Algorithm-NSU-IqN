@@ -1,3 +1,89 @@
+/*
+ * CSE225: Data Structures and Algorithms
+ * Lecture 10: Recursion (Part 01)
+ *
+ * Explanation:
+ *
+ * Lecture 10 (CSE225Lecture10Recursion_Part01.pptx) introduces recursion in
+ * CSE225: Data Structures and Algorithms, starting with a review of how
+ * standard functions execute and transfer control back to their callers. Before
+ * diving into self-calling functions, the lecture uses a distance helper
+ * function called from main (which itself invokes sqrt from <math.h>) to show
+ * how arguments are passed, work is performed, and a return value is handed
+ * back.
+ *
+ * Recursion is defined as a problem-solving technique in which a problem is
+ * solved by breaking it down into a smaller instance of the exact same type of
+ * problem. In code, this is written as a recursive function that calls itself--
+ * either directly or indirectly--and offers a natural way to express
+ * divide-and-conquer thinking as an alternative to loops.
+ *
+ * Every recursive definition relies on two essential parts: one or more base
+ * cases (also called stopping cases) that have a straightforward,
+ * non-recursive answer, and one or more general cases that shrink the problem
+ * toward a base case. Without a well-defined base case or a reduction step that
+ * moves closer to it, a recursive function cannot terminate properly.
+ *
+ * To illustrate the difference between loops and recursion, the lecture first
+ * presents factorial using a for loop starting at n and multiplying down to 1,
+ * with 0! equal to 1. It then reframes factorial recursively by defining 0! = 1
+ * as the base case and n! = n * (n - 1)! for positive n as the recursive step.
+ *
+ * The slides walk through Factorial(4) step by step to show how calls expand
+ * downward until reaching Factorial(0), which returns 1. Once the base case
+ * resolves, each pending multiplication unwinds back up the chain--1 * 1 = 1,
+ * 2 * 1 = 2, 3 * 2 = 6, and finally 4 * 6 = 24.
+ *
+ * Under the hood, the call stack keeps track of active function invocations.
+ * Each time a function is called, its parameters, local variables, and return
+ * address are pushed onto the stack so execution can resume at the right spot
+ * after the call finishes.
+ *
+ * The lecture highlights a major pitfall of recursion: if a base case is
+ * missing or never reached, recursive calls keep pushing onto memory until the
+ * program crashes, often with a stack overflow or heap exhaustion error.
+ * Programmers must therefore verify that every recursive branch progresses toward
+ * a stopping condition.
+ *
+ * It also points out a practical trade-off between recursion and iteration.
+ * While any recursive algorithm can be written iteratively--sometimes with
+ * considerable effort--recursive code generally incurs extra overhead from
+ * opening and closing the recursive calls, making it slower than an equivalent
+ * iterative version.
+ *
+ * Next, the lecture turns to Fibonacci numbers (0, 1, 1, 2, 3, 5, 8, 13, 21,
+ * 34, ...), noting their appearance in visual patterns and historical context
+ * while defining each term after the first two as the sum of the two
+ * preceding numbers. Its recursive formulation sets F(0) = 0 and F(1) = 1 as
+ * base cases and F(n) = F(n - 1) + F(n - 2) as the general case.
+ *
+ * Tracing Fibonacci(5) shows how a single call branches into F(4) and F(3),
+ * which in turn split into smaller subproblems until hitting 1s and 0s that
+ * sum back up to 5. Unlike factorial, which makes a single recursive call per
+ * step, this tree-like branching recomputes smaller Fibonacci values multiple
+ * times along different branches.
+ *
+ * Overall, the lecture's main takeaway is how to structure self-referential
+ * functions safely and readably by clearly separating stopping logic from
+ * self-reduction. Understanding both the call trace and the runtime overhead
+ * helps decide when recursion is clean and appropriate versus when a loop is
+ * preferable.
+ *
+ * For your study routine in CSE225, tracing small inputs like Factorial(4) and
+ * Fibonacci(5) by hand is one of the fastest ways to spot missing base cases or
+ * off-by-one errors during exams. Pairing those traces with the actual C++
+ * functions from the slides also makes it easy to compare how call frames behave
+ * in memory.
+ *
+ * If you want to practice further, try writing an iterative version of Fibonacci
+ * alongside the recursive one from the lecture to see how their outputs and call
+ * counts compare. You can also test what happens when Factorial is given an
+ * unexpected input or when a base case condition is altered.
+ *
+ * Would you like to move on to the next lecture slides or work through a
+ * practice problem on recursion?
+ */
+
 #include <iostream>
 #include <cmath>
 
