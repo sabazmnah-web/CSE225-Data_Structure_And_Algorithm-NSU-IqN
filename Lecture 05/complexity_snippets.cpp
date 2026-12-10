@@ -52,4 +52,3 @@ gets(someString);
 for (int i = 0; i < strlen(someString); i++) {
     someString[i] -= 32;
 }
-```[cite: 12]
