@@ -78,4 +78,3 @@ void SortedType<ItemType>::RetrieveItem(ItemType& item, bool& found){
         }
     }
 }
-```[cite: 13]
