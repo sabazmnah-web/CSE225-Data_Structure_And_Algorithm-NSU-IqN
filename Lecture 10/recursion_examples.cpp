@@ -1,17 +1,22 @@
-// Iterative factorial snippet
-fval = 1;
-for (i = n; i >= 1; i--)
-	fval = fval * i;
-
-// Recursive factorial function
-int Factorial(int n){
-	if (n == 0)
-		return (1);
-	else
-		return (n * Factorial(n-1));
+// Iterative factorial definition in C
+int factorialIterative(int n) {
+    int fval = 1;
+    for (int i = n; i >= 1; i--) {
+        fval = fval * i;
+    }
+    return fval;
 }
 
-// Recursive Fibonacci function
+// Computes the factorial of a nonnegative integer.
+// Precondition: n must be greater than or equal to 0.
+// Postcondition: Returns the factorial of n; n is unchanged.
+int Factorial(int n){
+	if (n == 0)
+  		return (1);
+	else
+      return (n * Factorial(n-1));
+}
+
 int Fibonacci(int n){
 	if(n == 0)
 		return 0;
