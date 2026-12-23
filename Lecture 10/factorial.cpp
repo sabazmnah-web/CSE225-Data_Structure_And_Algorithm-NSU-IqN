@@ -1,14 +1,10 @@
-#include <math.h>
-#include <stdio.h>
-
-double distance(double x1, double y1, double x2, double y2) {
-  double dist;
-  dist = sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
-  return dist;
-}
-
-int main() {
-  double milage = distance(0, 0, 3, 4);
-  printf("Milage: %lf\n", milage);
-  return 0;
+// Computes the factorial of a nonnegative integer.
+// Precondition: n must be greater than or equal to 0.
+// Postcondition: Returns the factorial of n; n is unchanged.
+int Factorial(int n) {
+  if (n == 0) {
+    return 1;
+  } else {
+    return n * Factorial(n - 1);
+  }
 }
